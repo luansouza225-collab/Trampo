@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POPBURST — Cultura Pop sem Filtro</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --bg3: #1a1a24;
+  --purple: #a855f7;
+  --cyan: #22d3ee;
+  --pink: #f43f5e;
+  --yellow: #fbbf24;
+  --green: #22c55e;
+  --text: #e8e8f0;
+  --muted: #6b6b80;
+  --border: rgba(168,85,247,0.15);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;overflow-x:hidden;cursor:default}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--purple);border-radius:2px}
+
+/* TREND BAR */
+.trend-bar{background:linear-gradient(90deg,var(--pink),var(--purple));padding:7px 0;overflow:hidden;position:relative;z-index:100}
+.trend-inner{display:flex;align-items:center;gap:0;white-space:nowrap;animation:ticker 40s linear infinite}
+.trend-inner:hover{animation-play-state:paused}
+.trend-label{background:rgba(0,0,0,0.3);padding:2px 12px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-right:20px;flex-shrink:0}
+.trend-item{font-size:12px;font-weight:600;padding:0 20px;border-right:1px solid rgba(255,255,255,0.3);flex-shrink:0;letter-spacing:0.5px}
+.trend-item span{opacity:0.7;margin-right:6px}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:99;transition:all 0.3s}
+nav.scrolled{background:rgba(10,10,15,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1400px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px;gap:24px}
+.logo{font-family:'Bebas Neue',cursive;font-size:32px;letter-spacing:3px;position:relative;cursor:pointer;text-decoration:none;color:white}
+.logo .pop{color:var(--purple)}
+.logo .burst{color:var(--cyan)}
+.logo::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--purple),var(--cyan));transform:scaleX(0);transition:transform 0.3s}
+.logo:hover::after{transform:scaleX(1)}
+.glitch{position:relative}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%;height:100%}
+.glitch::before{color:var(--cyan);animation:glitch1 3s infinite;clip-path:polygon(0 0,100% 0,100% 35%,0 35%)}
+.glitch::after{color:var(--pink);animation:glitch2 3s infinite;clip-path:polygon(0 65%,100% 65%,100% 100%,0 100%)}
+@keyframes glitch1{0%,94%,100%{transform:none;opacity:0}95%{transform:translate(-2px,1px);opacity:0.8}97%{transform:translate(2px,-1px);opacity:0.8}}
+@keyframes glitch2{0%,94%,100%{transform:none;opacity:0}96%{transform:translate(2px,1px);opacity:0.8}98%{transform:translate(-2px,-1px);opacity:0.8}}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-link{padding:6px 12px;border-radius:6px;font-size:13px;font-weight:600;letter-spacing:0.5px;cursor:pointer;transition:all 0.2s;text-transform:uppercase;font-family:'Barlow Condensed',sans-serif;color:var(--muted);border:none;background:none}
+.nav-link:hover,.nav-link.active{color:white;background:rgba(168,85,247,0.15)}
+.nav-link[data-cat="tech"]:hover,.nav-link[data-cat="tech"].active{color:var(--cyan);background:rgba(34,211,238,0.1)}
+.nav-link[data-cat="games"]:hover,.nav-link[data-cat="games"].active{color:var(--green);background:rgba(34,197,94,0.1)}
+.nav-link[data-cat="series"]:hover,.nav-link[data-cat="series"].active{color:var(--purple);background:rgba(168,85,247,0.1)}
+.nav-link[data-cat="filmes"]:hover,.nav-link[data-cat="filmes"].active{color:var(--pink);background:rgba(244,63,94,0.1)}
+.nav-link[data-cat="anime"]:hover,.nav-link[data-cat="anime"].active{color:var(--yellow);background:rgba(251,191,36,0.1)}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.search-wrap{position:relative}
+.search-input{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:8px 36px 8px 14px;border-radius:8px;font-size:13px;width:200px;transition:all 0.3s;font-family:'Barlow',sans-serif;outline:none}
+.search-input:focus{border-color:var(--purple);width:260px;box-shadow:0 0 0 3px rgba(168,85,247,0.15)}
+.search-icon{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;pointer-events:none}
+.theme-btn{background:var(--bg3);border:1px solid var(--border);color:var(--text);width:36px;height:36px;border-radius:8px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.theme-btn:hover{border-color:var(--purple);color:var(--purple)}
+
+/* HERO */
+.hero{max-width:1400px;margin:0 auto;padding:40px 24px 32px;display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
+.hero-main{position:relative;border-radius:16px;overflow:hidden;cursor:pointer;group:true}
+.hero-img{width:100%;aspect-ratio:16/9;object-fit:cover;background:linear-gradient(135deg,#1a0533 0%,#0f1a33 50%,#001a1a 100%);display:flex;align-items:center;justify-content:center;font-size:80px;position:relative;transition:transform 0.4s}
+.hero-main:hover .hero-img{transform:scale(1.02)}
+.hero-img::before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,0.9) 0%,rgba(0,0,0,0.3) 60%,transparent 100%)}
+.hero-emoji{position:relative;z-index:1;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero-content{position:absolute;bottom:0;left:0;right:0;padding:28px}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;font-family:'Barlow Condensed',sans-serif}
+.badge-tech{background:rgba(34,211,238,0.2);color:var(--cyan);border:1px solid rgba(34,211,238,0.3)}
+.badge-games{background:rgba(34,197,94,0.2);color:var(--green);border:1px solid rgba(34,197,94,0.3)}
+.badge-series{background:rgba(168,85,247,0.2);color:var(--purple);border:1px solid rgba(168,85,247,0.3)}
+.badge-filmes{background:rgba(244,63,94,0.2);color:var(--pink);border:1px solid rgba(244,63,94,0.3)}
+.badge-anime{background:rgba(251,191,36,0.2);color:var(--yellow);border:1px solid rgba(251,191,36,0.3)}
+.badge-musica{background:rgba(168,85,247,0.2);color:var(--purple);border:1px solid rgba(168,85,247,0.3)}
+.badge-breaking{background:var(--pink);color:white;animation:pulse-badge 1.5s infinite}
+@keyframes pulse-badge{0%,100%{opacity:1}50%{opacity:0.7}}
+.hero-title{font-family:'Bebas Neue',cursive;font-size:clamp(28px,4vw,52px);line-height:1;letter-spacing:1px;margin-bottom:12px}
+.hero-meta{display:flex;align-items:center;gap:16px;font-size:12px;color:var(--muted)}
+.hero-meta span{display:flex;align-items:center;gap:4px}
+
+/* SIDEBAR */
+.hero-side{display:flex;flex-direction:column;gap:12px}
+.side-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:4px}
+.side-card{display:flex;gap:12px;padding:12px;border-radius:10px;cursor:pointer;transition:all 0.2s;border:1px solid transparent}
+.side-card:hover{background:var(--bg3);border-color:var(--border)}
+.side-thumb{width:72px;height:56px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:24px}
+.side-info{}
+.side-info h4{font-size:13px;font-weight:600;line-height:1.3;margin-bottom:5px}
+.side-info p{font-size:11px;color:var(--muted)}
+
+/* VIRAL */
+.viral-section{max-width:1400px;margin:0 auto;padding:0 24px 32px}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.section-title{font-family:'Bebas Neue',cursive;font-size:28px;letter-spacing:2px;display:flex;align-items:center;gap:12px}
+.section-title .accent{color:var(--pink)}
+.section-title .dot{width:8px;height:8px;border-radius:50%;background:var(--pink);animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+.see-all{font-size:12px;font-weight:600;color:var(--purple);cursor:pointer;letter-spacing:1px;text-transform:uppercase;font-family:'Barlow Condensed',sans-serif;transition:color 0.2s}
+.see-all:hover{color:var(--cyan)}
+.viral-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.viral-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:all 0.3s;position:relative}
+.viral-card:hover{transform:translateY(-4px);border-color:var(--purple);box-shadow:0 8px 40px rgba(168,85,247,0.2)}
+.viral-card:hover .viral-thumb-img{transform:scale(1.05)}
+.viral-thumb{aspect-ratio:16/10;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;font-size:42px}
+.viral-thumb-img{position:absolute;inset:0;transition:transform 0.4s}
+.viral-rank{position:absolute;top:10px;left:10px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:'Barlow Condensed',sans-serif}
+.viral-views{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);padding:3px 8px;border-radius:20px;font-size:10px;font-weight:600;color:var(--cyan);display:flex;align-items:center;gap:4px}
+.viral-body{padding:14px}
+.viral-body h3{font-size:14px;font-weight:600;line-height:1.4;margin-bottom:8px}
+.viral-footer{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.viral-footer .time{font-size:11px;color:var(--muted)}
+.viral-footer .reactions{display:flex;gap:8px}
+.reaction-btn{background:none;border:1px solid var(--border);border-radius:20px;padding:3px 8px;font-size:11px;cursor:pointer;transition:all 0.2s;color:var(--text);display:flex;align-items:center;gap:3px}
+.reaction-btn:hover{border-color:var(--purple);background:rgba(168,85,247,0.1);transform:scale(1.05)}
+.reaction-btn.active{border-color:var(--purple);background:rgba(168,85,247,0.15)}
+
+/* FEED */
+.feed-section{max-width:1400px;margin:0 auto;padding:0 24px 40px;display:grid;grid-template-columns:1fr 320px;gap:32px}
+.cat-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.cat-tab{padding:6px 16px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s;border:1px solid var(--border);color:var(--muted);font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;background:none}
+.cat-tab:hover{border-color:var(--purple);color:white}
+.cat-tab.active{background:var(--purple);color:white;border-color:var(--purple)}
+.news-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.news-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:all 0.3s}
+.news-card:hover{border-color:rgba(168,85,247,0.4);transform:translateY(-2px);box-shadow:0 4px 24px rgba(168,85,247,0.12)}
+.news-thumb{aspect-ratio:16/9;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:36px;position:relative}
+.news-thumb-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,0.6),transparent)}
+.news-body{padding:14px}
+.news-body h3{font-size:14px;font-weight:600;line-height:1.4;margin-bottom:8px}
+.news-meta{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--muted)}
+.news-meta .author{display:flex;align-items:center;gap:5px}
+.author-avatar{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700}
+.read-time{display:flex;align-items:center;gap:3px}
+.news-stats{display:flex;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:11px;color:var(--muted)}
+.news-stats span{display:flex;align-items:center;gap:4px}
+
+/* SIDEBAR WIDGETS */
+.sidebar-widgets{display:flex;flex-direction:column;gap:20px}
+.widget{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px}
+.widget-title{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.widget-title::before{content:'';width:3px;height:14px;background:var(--purple);border-radius:2px}
+.trending-list{display:flex;flex-direction:column;gap:10px}
+.trending-item{display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:8px;border-radius:8px;transition:background 0.2s}
+.trending-item:hover{background:var(--bg3)}
+.trending-num{font-family:'Bebas Neue',cursive;font-size:22px;color:var(--border);line-height:1;width:24px;flex-shrink:0;transition:color 0.2s}
+.trending-item:hover .trending-num{color:var(--purple)}
+.trending-info h4{font-size:13px;font-weight:600;line-height:1.3;margin-bottom:3px}
+.trending-info p{font-size:11px;color:var(--muted)}
+
+/* NEWSLETTER */
+.newsletter-widget{background:linear-gradient(135deg,rgba(168,85,247,0.15),rgba(34,211,238,0.08));border:1px solid rgba(168,85,247,0.3)}
+.newsletter-widget p{font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.5}
+.nl-input{width:100%;background:rgba(0,0,0,0.3);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:8px;font-family:'Barlow',sans-serif;outline:none;transition:border-color 0.2s}
+.nl-input:focus{border-color:var(--purple)}
+.nl-btn{width:100%;padding:10px;border-radius:8px;background:linear-gradient(90deg,var(--purple),var(--cyan));border:none;color:white;font-size:13px;font-weight:700;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all 0.2s}
+.nl-btn:hover{opacity:0.85;transform:translateY(-1px)}
+
+/* ARTICLE VIEW */
+.article-view{display:none;position:fixed;inset:0;background:var(--bg);z-index:200;overflow-y:auto}
+.article-view.open{display:block;animation:fadeIn 0.3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--purple),var(--cyan));z-index:300;transition:width 0.1s;width:0%}
+.article-close{position:fixed;top:20px;right:20px;background:rgba(0,0,0,0.6);backdrop-filter:blur(10px);border:1px solid var(--border);color:var(--text);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;z-index:250;transition:all 0.2s}
+.article-close:hover{border-color:var(--pink);color:var(--pink)}
+.article-hero{width:100%;height:50vh;display:flex;align-items:center;justify-content:center;font-size:120px;position:relative}
+.article-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:200px;background:linear-gradient(transparent,var(--bg))}
+.article-content{max-width:760px;margin:0 auto;padding:32px 24px 80px}
+.article-content h1{font-family:'Bebas Neue',cursive;font-size:clamp(32px,5vw,56px);line-height:1.05;letter-spacing:1px;margin-bottom:20px}
+.article-content p{font-size:16px;line-height:1.8;color:#c8c8d8;margin-bottom:20px}
+.article-reactions{display:flex;gap:12px;flex-wrap:wrap;margin:32px 0;padding:20px;background:var(--bg2);border-radius:12px;border:1px solid var(--border)}
+.reaction-big{padding:10px 20px;border-radius:10px;border:1px solid var(--border);cursor:pointer;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;transition:all 0.2s;background:none;color:var(--text)}
+.reaction-big:hover{background:var(--bg3);border-color:var(--purple);transform:scale(1.05)}
+.reaction-big.active{background:rgba(168,85,247,0.15);border-color:var(--purple)}
+.reaction-count{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;color:var(--purple)}
+.related-title{font-family:'Bebas Neue',cursive;font-size:24px;letter-spacing:2px;margin-bottom:16px}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--bg3);border:1px solid var(--purple);border-radius:10px;padding:12px 18px;font-size:13px;font-weight:600;z-index:1000;transform:translateY(100px);opacity:0;transition:all 0.3s;display:flex;align-items:center;gap:10px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-icon{font-size:18px}
+
+/* SKELETON */
+.skeleton{background:linear-gradient(90deg,var(--bg2) 25%,var(--bg3) 50%,var(--bg2) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:8px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:48px 24px 24px}
+.footer-inner{max-width:1400px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand .logo{display:block;margin-bottom:12px;font-size:36px}
+.footer-brand p{font-size:13px;color:var(--muted);line-height:1.6;max-width:280px}
+.footer-col h4{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.footer-col a{display:block;font-size:13px;color:var(--muted);text-decoration:none;margin-bottom:8px;transition:color 0.2s;cursor:pointer}
+.footer-col a:hover{color:var(--purple)}
+.social-links{display:flex;gap:10px;margin-top:16px}
+.social-btn{width:36px;height:36px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;transition:all 0.2s}
+.social-btn:hover{border-color:var(--purple);background:rgba(168,85,247,0.1)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted)}
+
+/* LIGHT MODE */
+body.light{--bg:#f0f0f8;--bg2:#ffffff;--bg3:#e8e8f5;--text:#1a1a2e;--muted:#6b6b90;--border:rgba(168,85,247,0.2)}
+body.light nav.scrolled{background:rgba(240,240,248,0.92)}
+body.light .article-view{background:var(--bg)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;}.hero-side{display:none}
+  .viral-grid{grid-template-columns:1fr 1fr}
+  .feed-section{grid-template-columns:1fr}.sidebar-widgets{display:none}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .related-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .viral-grid{grid-template-columns:1fr}
+  .news-grid{grid-template-columns:1fr}
+  .hero-title{font-size:28px}
+  .footer-top{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">🔥</span>
+  <span id="toastMsg">Reação registrada!</span>
+</div>
+
+<!-- ARTICLE VIEW -->
+<div class="article-view" id="articleView">
+  <button class="article-close" onclick="closeArticle()">✕</button>
+  <div id="articleContent"></div>
+</div>
+
+<!-- TREND BAR -->
+<div class="trend-bar">
+  <div class="trend-inner" id="trendInner">
+    <span class="trend-label">🔥 TRENDING</span>
+    <span class="trend-item"><span>#1</span> GTA VI atrasa de novo e internet explode</span>
+    <span class="trend-item"><span>#2</span> Apple Vision Pro 2 vazado em fotos</span>
+    <span class="trend-item"><span>#3</span> Demon Slayer encerra com recorde histórico</span>
+    <span class="trend-item"><span>#4</span> ChatGPT-5 supera médicos em testes</span>
+    <span class="trend-item"><span>#5</span> Stranger Things Season 5 data confirmada</span>
+    <span class="trend-item"><span>#6</span> Netflix cancela mais 3 séries populares</span>
+    <span class="trend-item"><span>#7</span> PS6 specs reveladas por insider</span>
+    <span class="trend-item"><span>#8</span> Dune 3 entra em produção oficial</span>
+    <span class="trend-label">🔥 TRENDING</span>
+    <span class="trend-item"><span>#1</span> GTA VI atrasa de novo e internet explode</span>
+    <span class="trend-item"><span>#2</span> Apple Vision Pro 2 vazado em fotos</span>
+    <span class="trend-item"><span>#3</span> Demon Slayer encerra com recorde histórico</span>
+    <span class="trend-item"><span>#4</span> ChatGPT-5 supera médicos em testes</span>
+    <span class="trend-item"><span>#5</span> Stranger Things Season 5 data confirmada</span>
+    <span class="trend-item"><span>#6</span> Netflix cancela mais 3 séries populares</span>
+    <span class="trend-item"><span>#7</span> PS6 specs reveladas por insider</span>
+    <span class="trend-item"><span>#8</span> Dune 3 entra em produção oficial</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-inner">
+    <a class="logo glitch" data-text="POPBURST" onclick="showHome()"><span class="pop">POP</span><span class="burst">BURST</span></a>
+    <div class="nav-links">
+      <button class="nav-link active" onclick="filterCat('all',this)">Tudo</button>
+      <button class="nav-link" data-cat="tech" onclick="filterCat('tech',this)">Tech</button>
+      <button class="nav-link" data-cat="games" onclick="filterCat('games',this)">Games</button>
+      <button class="nav-link" data-cat="series" onclick="filterCat('series',this)">Séries</button>
+      <button class="nav-link" data-cat="filmes" onclick="filterCat('filmes',this)">Filmes</button>
+      <button class="nav-link" data-cat="anime" onclick="filterCat('anime',this)">Anime</button>
+      <button class="nav-link" data-cat="musica" onclick="filterCat('musica',this)">Música</button>
+    </div>
+    <div class="nav-actions">
+      <div class="search-wrap">
+        <input class="search-input" id="searchInput" placeholder="Buscar... (ctrl+k)" type="text">
+        <span class="search-icon">🔍</span>
+      </div>
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-main" onclick="openArticle(0)">
+    <div class="hero-img">
+      <div style="position:absolute;inset:0;background:linear-gradient(135deg,#1a0533,#0f1a33,#001a1a)"></div>
+      <span class="hero-emoji" style="position:relative;z-index:1">🤖</span>
+    </div>
+    <div class="hero-content">
+      <span class="hero-badge badge-breaking">🔴 Breaking</span>
+      <h1 class="hero-title">ChatGPT-5 Chega e Deixa Profissionais em Pânico: "É o Fim de Muitas Carreiras"</h1>
+      <div class="hero-meta">
+        <span>👤 Rafael Mendes</span>
+        <span>🕐 há 45 min</span>
+        <span>👁 128.4K views</span>
+        <span>⏱ 5 min leitura</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-side">
+    <div class="side-title">Mais lidas agora</div>
+    <div class="side-card" onclick="openArticle(1)">
+      <div class="side-thumb" style="background:linear-gradient(135deg,#1a3300,#003322)">🎮</div>
+      <div class="side-info">
+        <h4>GTA VI Atrasa Novamente — Rockstar Confirma 2026</h4>
+        <p>há 2h · 89K views</p>
+      </div>
+    </div>
+    <div class="side-card" onclick="openArticle(2)">
+      <div class="side-thumb" style="background:linear-gradient(135deg,#330022,#1a0033)">⚔️</div>
+      <div class="side-info">
+        <h4>Demon Slayer: Filme Final Quebra Recordes Mundiais</h4>
+        <p>há 3h · 210K views</p>
+      </div>
+    </div>
+    <div class="side-card" onclick="openArticle(3)">
+      <div class="side-thumb" style="background:linear-gradient(135deg,#001533,#002233)">🍎</div>
+      <div class="side-info">
+        <h4>Apple lança iPhone 17 com câmera de 1 polegada</h4>
+        <p>ontem · 156K views</p>
+      </div>
+    </div>
+    <div class="side-card" onclick="openArticle(4)">
+      <div class="side-thumb" style="background:linear-gradient(135deg,#1a1a00,#001a1a)">🎬</div>
+      <div class="side-info">
+        <h4>Stranger Things S5 ganha data e trailer ARREPIANTE</h4>
+        <p>ontem · 74K views</p>
+      </div>
+    </div>
+    <div class="side-card" onclick="openArticle(5)">
+      <div class="side-thumb" style="background:linear-gradient(135deg,#1a0022,#00001a)">🎵</div>
+      <div class="side-info">
+        <h4>Sabrina Carpenter e Taylor Swift collab vaza online</h4>
+        <p>há 6h · 312K views</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIRAL AGORA -->
+<section class="viral-section">
+  <div class="section-header">
+    <div class="section-title">
+      <span class="dot"></span>
+      VIRAL <span class="accent">AGORA</span>
+    </div>
+    <span class="see-all">Ver tudo →</span>
+  </div>
+  <div class="viral-grid" id="viralGrid"></div>
+</section>
+
+<!-- FEED + SIDEBAR -->
+<div class="feed-section">
+  <div>
+    <div class="cat-tabs" id="catTabs">
+      <button class="cat-tab active" onclick="filterCat('all',this)">Tudo</button>
+      <button class="cat-tab" onclick="filterCat('tech',this)">💻 Tech</button>
+      <button class="cat-tab" onclick="filterCat('games',this)">🎮 Games</button>
+      <button class="cat-tab" onclick="filterCat('series',this)">📺 Séries</button>
+      <button class="cat-tab" onclick="filterCat('filmes',this)">🎬 Filmes</button>
+      <button class="cat-tab" onclick="filterCat('anime',this)">⚔️ Anime</button>
+      <button class="cat-tab" onclick="filterCat('musica',this)">🎵 Música</button>
+    </div>
+    <div class="news-grid" id="newsGrid"></div>
+  </div>
+  <div class="sidebar-widgets">
+    <div class="widget">
+      <div class="widget-title">Top da semana</div>
+      <div class="trending-list" id="trendingList"></div>
+    </div>
+    <div class="widget newsletter-widget">
+      <div class="widget-title">Newsletter</div>
+      <p>Receba as notícias mais quentes direto no seu email. Sem spam, só cultura pop.</p>
+      <input class="nl-input" id="nlEmail" placeholder="seu@email.com" type="email">
+      <button class="nl-btn" onclick="subscribeNL()">QUERO RECEBER 🔥</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- end mainContent -->
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo glitch" data-text="POPBURST"><span class="pop">POP</span><span class="burst">BURST</span></a>
+        <p>O melhor da cultura pop sem filtro. Tech, games, séries, filmes e muito mais — tudo que você precisa saber, agora.</p>
+        <div class="social-links">
+          <div class="social-btn">𝕏</div>
+          <div class="social-btn">📸</div>
+          <div class="social-btn">▶️</div>
+          <div class="social-btn">💬</div>
+          <div class="social-btn">🎵</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Categorias</h4>
+        <a>💻 Tecnologia</a>
+        <a>🎮 Games</a>
+        <a>📺 Séries</a>
+        <a>🎬 Filmes</a>
+        <a>⚔️ Anime</a>
+        <a>🎵 Música</a>
+      </div>
+      <div class="footer-col">
+        <h4>Sobre</h4>
+        <a>Quem somos</a>
+        <a>Anuncie aqui</a>
+        <a>Trabalhe conosco</a>
+        <a>Contato</a>
+        <a>Política de privacidade</a>
+      </div>
+      <div class="footer-col">
+        <h4>Mais lidas</h4>
+        <a>ChatGPT-5 chega ao público</a>
+        <a>GTA VI atrasa novamente</a>
+        <a>Demon Slayer quebra recordes</a>
+        <a>Apple iPhone 17 revelado</a>
+        <a>Stranger Things S5 data</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 POPBURST. Feito com 🔥 para os viciados em cultura pop.</span>
+      <span>Todos os direitos reservados</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const articles = [
+  {id:0,cat:'tech',emoji:'🤖',bg:'linear-gradient(135deg,#1a0533,#0f1a33)',title:'ChatGPT-5 Chega e Deixa Profissionais em Pânico: "É o Fim de Muitas Carreiras"',time:'há 45 min',author:'Rafael Mendes',authorColor:'#a855f7',views:'128.4K',comments:847,readTime:5,body:'A OpenAI acaba de lançar o ChatGPT-5 em acesso antecipado, e os primeiros benchmarks estão deixando especialistas sem palavras. O modelo supera humanos em mais de 40 testes cognitivos diferentes, desde redação jurídica até diagnósticos médicos complexos.\n\nO lançamento gerou reações imediatas no mercado de trabalho. Empresas de contabilidade, advocacia e design já anunciaram reestruturações. O modelo consegue processar documentos legais inteiros em segundos, com precisão superior à de advogados com 10 anos de experiência.\n\nMas nem tudo são flores. Especialistas em ética da IA alertam para os riscos de uma adoção tão rápida sem regulamentação adequada. "Estamos correndo mais rápido do que conseguimos pensar nas consequências", disse Dra. Ana Lima da USP.\n\nO futuro chegou — e chegou rápido demais para muita gente.'},
+  {id:1,cat:'games',emoji:'🎮',bg:'linear-gradient(135deg,#1a3300,#003322)',title:'GTA VI Atrasa Novamente — Rockstar Confirma 2026 como Nova Data',time:'há 2h',author:'Lucas Ferreira',authorColor:'#22c55e',views:'89.2K',comments:2341,readTime:3,body:'Era o jogo mais esperado da geração. E mais uma vez, a Rockstar Games virou o mundo de cabeça para baixo anunciando que GTA VI só chegará em 2026. O comunicado oficial foi breve, citando "padrões de qualidade incompromissos" como justificativa.\n\nA internet não perdoou. Em questão de minutos, o nome da Rockstar foi parar nos trending topics mundiais. Memes inundaram as redes, comparando a empresa com outros clássicos do atraso como Half-Life 3 e The Last Guardian.\n\nO que sabemos até agora: Vice City como cenário principal, protagonista feminina confirmada, e gráficos que prometem ser um salto geracional. Mas quando? Aparentemente, quando a Rockstar quiser.\n\nPara os fãs, resta esperar — e rezar para 2026 ser real desta vez.'},
+  {id:2,cat:'anime',emoji:'⚔️',bg:'linear-gradient(135deg,#330022,#1a0033)',title:'Demon Slayer: Arco do Castelo do Infinito Quebra Todos os Recordes Mundiais',time:'há 3h',author:'Yuki Tanaka',authorColor:'#fbbf24',views:'210.1K',comments:5829,readTime:4,body:'O primeiro filme da trilogia Demon Slayer: Infinity Castle acaba de estrear e já é oficialmente o maior lançamento de anime da história. Com uma arrecadação de $187 milhões apenas no fim de semana de estreia, Tanjiro e Nezuko provaram que o hype era completamente justificado.\n\nA Ufotable entregou aquilo que prometeu: a batalha mais épica já animada, com sequências de luta que duram mais de 40 minutos sem interrupção. Os fãs nas redes sociais descrevem cenas que "quebraram a realidade" e deixaram salas inteiras em silêncio absoluto.\n\nCríticos do mundo todo estão usando termos como "obra-prima da animação moderna" e "o Avengers: Endgame do anime". A segunda parte da trilogia já tem data confirmada para 2026.\n\nSe você ainda não assistiu, o que você está esperando?'},
+  {id:3,cat:'tech',emoji:'🍎',bg:'linear-gradient(135deg,#001533,#002233)',title:'Apple Confirma iPhone 17 com Câmera de 1 Polegada e Chip M4 — Preço Assusta',time:'ontem',author:'Marina Costa',authorColor:'#22d3ee',views:'156.8K',comments:1203,readTime:4,body:'A Apple finalmente revelou o iPhone 17 e as especificações são tão impressionantes quanto assustadoras. O destaque absoluto é o sensor de câmera de 1 polegada, o mesmo usado em câmeras mirrorless profissionais, prometendo fotos que vão fazer os fotógrafos profissionais reconsiderarem suas câmeras de $5.000.\n\nO chip M4 integrado ao iPhone é outro salto enorme. Nos primeiros benchmarks, supera qualquer laptop Windows de nível intermediário. A empresa promete que o aparelho consegue editar vídeos em 8K em tempo real diretamente no dispositivo.\n\nMas o preço? O iPhone 17 Pro Max começa em R$ 12.999. A internet dividiu-se entre "é caro demais" e "mas olha o que vem".\n\nA pré-venda abre na próxima semana e analistas já preveem filas históricas nas lojas.'},
+  {id:4,cat:'series',emoji:'🎬',bg:'linear-gradient(135deg,#1a1a00,#001a1a)',title:'Stranger Things Temporada 5: Data Confirmada e Trailer Deixa Fãs em Prantos',time:'ontem',author:'Camila Rodrigues',authorColor:'#a855f7',views:'74.3K',comments:912,readTime:3,body:'A Netflix finalmente quebrou o silêncio. Stranger Things 5 tem estreia confirmada para novembro de 2025, e o trailer recém-lançado deixou claro que os Duffer Brothers não estão brincando: o Mundo Invertido chegou a Hawkins de forma definitiva, e não haverá vencedores.\n\nO trailer, com apenas 2 minutos e 40 segundos, acumulou 45 milhões de visualizações em 24 horas. Fãs identificaram detalhes escondidos que sugerem mortes de personagens queridos — e os comentários estão divididos entre teorias e negação pura.\n\nO elenco completo retorna, incluindo Millie Bobby Brown, Finn Wolfhard e David Harbour. Mas uma cena do trailer mostra Eleven aparentemente sem seus poderes, o que deixou todos em estado de alerta máximo.\n\nPreparou os lenços? Porque parece que a despedida de Hawkins vai doer muito.'},
+  {id:5,cat:'musica',emoji:'🎵',bg:'linear-gradient(135deg,#1a0022,#00001a)',title:'Sabrina Carpenter e Taylor Swift: Collab Histórica Vaza e Internet Enlouquece',time:'há 6h',author:'Beatriz Alves',authorColor:'#f43f5e',views:'312.4K',comments:7832,readTime:2,body:'Um arquivo de áudio de 30 segundos virou o maior vazamento musical do ano. A suposta collab entre Sabrina Carpenter e Taylor Swift — duas das artistas mais poderosas da música atual — foi postada em fórum anônimo e se espalhou em minutos por todos os cantos da internet.\n\nO clipe de áudio, com qualidade de estúdio, mostra as duas cantando em harmonia perfeita sobre um beat pop que claramente veio de uma sessão profissional. Fãs das duas (os chamados "Swifties" e "Carpenters") uniram forças para validar a autenticidade — e a maioria acredita que é real.\n\nNem Taylor nem Sabrina comentaram ainda. Mas o silêncio das duas, quando normalmente são rápidas em desmentir vazamentos falsos, está alimentando ainda mais a teoria de que o lançamento oficial está próximo.\n\nA internet pode não aguentar.'},
+  {id:6,cat:'filmes',emoji:'🏜️',bg:'linear-gradient(135deg,#1a1000,#1a0500)',title:'Dune 3: Denis Villeneuve Revela Que Será o Filme Mais Ambicioso da História do Cinema',time:'há 1h',author:'Pedro Santos',authorColor:'#fbbf24',views:'43.2K',comments:567,readTime:3,body:'Denis Villeneuve não tem medo de palavras grandes. Em entrevista exclusiva à Variety, o diretor de Dune revelou que a terceira parte da trilogia, baseada em "Dune: Messiah", será "o projeto mais ambicioso da história do cinema moderno".\n\nO orçamento confirmado choca: $450 milhões de dólares, tornando-o o filme mais caro já produzido. Timothée Chalamet e Zendaya retornam, mas o elenco de apoio foi completamente renovado com adições surpresa que serão anunciadas em breve.\n\nVilleneuve prometeu que Dune 3 desafiará o próprio conceito de narrativa cinematográfica: "Não é apenas um filme. É uma experiência que vai mudar como as pessoas entendem o que o cinema pode fazer".\n\nA produção começa em setembro. Fãs do livro sabem que a história que vem a seguir é das mais complexas — e mais perturbadoras — de toda a saga.'},
+  {id:7,cat:'games',emoji:'🕹️',bg:'linear-gradient(135deg,#000033,#001a33)',title:'PS6 Specs Oficiais Vazadas por Insider: 16K, 240fps e IA Generativa no Chip',time:'há 4h',author:'Carlos Lima',authorColor:'#22d3ee',views:'67.8K',comments:3421,readTime:4,body:'Um insider com histórico impecável de previsões acertadas acabou de jogar uma bomba no mundo dos games. As especificações do PlayStation 6 teriam vazado internamente na Sony, e os números são simplesmente absurdos.\n\nDe acordo com o leak, o PS6 terá capacidade de renderização em 16K, suporte a 240fps em jogos competitivos, e — o mais impressionante — um chip dedicado exclusivamente a IA generativa que permite NPCs com comportamento verdadeiramente humano e mundos que se reconfiguram em tempo real baseados nas decisões do jogador.\n\nSe as specs são reais, estamos falando de um salto tecnológico comparável à transição do PS1 para o PS2. A Sony ainda não comentou, mas o mercado de ações da empresa subiu 3% após o vazamento.\n\nLançamento previsto: fim de 2026. O preço estimado? Prepare o coração: entre $699 e $799.'},
+  {id:8,cat:'series',emoji:'🧟',bg:'linear-gradient(135deg,#001a00,#1a0000)',title:'The Last of Us S3: HBO Confirma e Anuncia que Será Adaptação de "The Last of Us Part III"',time:'há 8h',author:'Amanda Freitas',authorColor:'#22c55e',views:'98.3K',comments:1876,readTime:3,body:'A HBO fez o anúncio que os fãs esperavam e temiam ao mesmo tempo: The Last of Us terá uma terceira temporada, e ela será baseada num jogo que ainda não existe. A produtora confirmou que a série irá além dos jogos, com uma história original desenvolvida em parceria direta com Neil Druckmann, criador da franquia.\n\nCraig Mazin e Neil Druckmann já estão na sala de roteiro. Pedro Pascal e Bella Ramsey confirmaram seus retornos, com Pascal afirmando que "o que vem a seguir vai partir o coração de todo mundo da forma mais bonita possível".\n\nA primeira temporada ganhou 8 Emmys. A segunda temporada, ainda em exibição, já está quebrando recordes de audiência. A terceira promete ser onde a franquia atinge seu verdadeiro ápice.\n\nA Naughty Dog, estúdio responsável pelos jogos, sinalizou que o desenvolvimento de The Last of Us Part III foi "acelerado" após o sucesso da série. Tudo conectado.'},
+  {id:9,cat:'tech',emoji:'🥽',bg:'linear-gradient(135deg,#001a1a,#1a001a)',title:'Meta Lança Óculos de RA que Substituem Completamente o Smartphone — Hands-on',time:'há 5h',author:'Thiago Oliveira',authorColor:'#a855f7',views:'52.6K',comments:734,readTime:6,body:'Depois de anos prometendo, a Meta entregou. Os novos óculos de realidade aumentada da empresa são, sem exagero, o device mais impressionante que já coloquei no rosto. Em um hands-on exclusivo, passamos 3 horas usando o produto que pode realmente substituir o smartphone.\n\nA tela virtual projetada é indistinguível de uma tela real em termos de nitidez. É possível responder mensagens, assistir vídeos em tela de 80 polegadas virtual, navegar na internet e até fazer videochamadas — tudo sem pegar no celular nenhuma vez.\n\nO reconhecimento de voz alimentado por IA é impressionantemente preciso, mesmo em ambientes barulhentos. A bateria dura 8 horas de uso moderado. E o peso? Apenas 85 gramas, praticamente igual ao de óculos comuns.\n\nO preço de lançamento é $999. Caro? Sim. Mas pela primeira vez, a promessa dos óculos de AR parece completamente real.'},
+  {id:10,cat:'anime',emoji:'🌊',bg:'linear-gradient(135deg,#001a33,#1a0033)',title:'One Piece Live Action S2: Primeiras Imagens Mostram Saga de Alabasta e Fãs Choram',time:'há 7h',author:'Fernanda Melo',authorColor:'#22d3ee',views:'187.2K',comments:4321,readTime:3,body:'A Netflix liberou as primeiras imagens da segunda temporada de One Piece live action, e os fãs simplesmente não conseguem parar de chorar. A saga de Alabasta — considerada por muitos o arco mais emocionante da história do manga — ganha vida com uma produção visual que deixa a primeira temporada no chinelo.\n\nA jovem atriz escolhida para interpretar Vivi, princesa de Alabasta, recebeu aprovação imediata dos fãs. O design do Crocodile, o vilão da saga, está absolutamente icônico: a cigarra, o casaco e o gancho de areia recriados com perfeição milimétrica.\n\nO criador Eiichiro Oda voltou a assinar como produtor executivo e afirmou que esta temporada "vai fazer a primeira parecer um teste". A cena final do trailer — sem spoilers — deixou fãs históricos completamente mudos.\n\nLançamento: março de 2026.'},
+  {id:11,cat:'filmes',emoji:'🦇',bg:'linear-gradient(135deg,#0a0a0a,#1a0a1a)',title:'The Batman 2: Matt Reeves Confirma Coringa de Barry Keoghan como Protagonista Surpresa',time:'há 12h',author:'Roberto Nunes',authorColor:'#f43f5e',views:'234.7K',comments:6234,readTime:4,body:'A revelação que ninguém esperava: The Batman 2 terá Barry Keoghan como protagonista conjunto ao lado de Robert Pattinson. O Coringa, que apareceu apenas brevemente no primeiro filme, ganhará um arco narrativo tão profundo quanto o do próprio Batman.\n\nMatt Reeves explicou a decisão em entrevista bomba: "A cena que filmamos do Coringa e do Batman na cela foi tão poderosa que percebi que essa era a história que precisava ser contada. Dois lados da mesma moeda, completamente dependentes um do outro".\n\nO roteiro está sendo descrito por quem já leu como "o filme de super-herói mais psicologicamente complexo já feito". Sem explosões gratuitas, sem vilões genéricos — apenas dois homens quebrados tentando entender o mundo.\n\nA produção começa em janeiro. O lançamento está previsto para o natal de 2026. O hype já está em nível crítico.'}
+];
+
+const viralData = [
+  {id:3,rank:1,views:'156K',rising:true},
+  {id:5,rank:2,views:'312K',rising:true},
+  {id:11,rank:3,views:'234K',rising:false},
+  {id:2,rank:4,views:'210K',rising:true}
+];
+
+const trendingData = [
+  {id:0,label:'TECH'},
+  {id:5,label:'MÚSICA'},
+  {id:11,label:'FILMES'},
+  {id:2,label:'ANIME'},
+  {id:7,label:'GAMES'}
+];
+
+const catColors = {tech:'badge-tech',games:'badge-games',series:'badge-series',filmes:'badge-filmes',anime:'badge-anime',musica:'badge-musica'};
+const catLabels = {tech:'💻 Tech',games:'🎮 Games',series:'📺 Séries',filmes:'🎬 Filmes',anime:'⚔️ Anime',musica:'🎵 Música'};
+
+let reactions = {};
+articles.forEach(a=>reactions[a.id]={epico:Math.floor(Math.random()*500+50),chocante:Math.floor(Math.random()*300+30),mind:Math.floor(Math.random()*400+40)});
+let userReactions = {};
+let viewCounters = {};
+articles.forEach(a=>viewCounters[a.id]=parseFloat(a.views));
+
+function formatNum(n){if(n>=1000)return(n/1000).toFixed(1)+'K';return n;}
+
+function renderViralGrid(){
+  const g=document.getElementById('viralGrid');
+  g.innerHTML=viralData.map(v=>{
+    const a=articles[v.id];
+    return `<div class="viral-card" onclick="openArticle(${a.id})">
+      <div class="viral-thumb" style="background:${a.bg}">
+        <div class="viral-thumb-img" style="background:${a.bg}"></div>
+        <span style="position:relative;z-index:1;font-size:42px">${a.emoji}</span>
+        <div class="viral-rank" style="color:${v.rank<=3?'#fbbf24':'#888'}">${v.rank}</div>
+        <div class="viral-views">👁 ${v.views} ${v.rising?'↑':''}</div>
+      </div>
+      <div class="viral-body">
+        <span class="hero-badge ${catColors[a.cat]}" style="margin-bottom:8px;font-size:10px">${catLabels[a.cat]}</span>
+        <h3>${a.title}</h3>
+        <div class="viral-footer">
+          <span class="time">${a.time}</span>
+          <div class="reactions">
+            <button class="reaction-btn ${userReactions[a.id]==='epico'?'active':''}" onclick="event.stopPropagation();react(${a.id},'epico',this)">🔥 ${formatNum(reactions[a.id].epico)}</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderNewsGrid(cat='all'){
+  const g=document.getElementById('newsGrid');
+  let filtered=cat==='all'?articles:articles.filter(a=>a.cat===cat);
+  g.innerHTML=filtered.map(a=>`
+    <div class="news-card" onclick="openArticle(${a.id})">
+      <div class="news-thumb" style="background:${a.bg}">
+        <span style="position:relative;z-index:1">${a.emoji}</span>
+        <div class="news-thumb-overlay"></div>
+      </div>
+      <div class="news-body">
+        <span class="hero-badge ${catColors[a.cat]}" style="margin-bottom:8px;font-size:10px">${catLabels[a.cat]}</span>
+        <h3>${a.title}</h3>
+        <div class="news-meta">
+          <span class="author"><span class="author-avatar" style="background:${a.authorColor}20;color:${a.authorColor}">${a.author[0]}</span>${a.author}</span>
+          <span class="read-time">⏱ ${a.readTime}min</span>
+        </div>
+        <div class="news-stats">
+          <span>👁 ${a.views}</span>
+          <span>💬 ${a.comments}</span>
+          <span>🕐 ${a.time}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderTrending(){
+  const l=document.getElementById('trendingList');
+  if(!l)return;
+  l.innerHTML=trendingData.map((t,i)=>{
+    const a=articles[t.id];
+    return `<div class="trending-item" onclick="openArticle(${a.id})">
+      <span class="trending-num">0${i+1}</span>
+      <div class="trending-info">
+        <h4>${a.title.substring(0,60)}...</h4>
+        <p><span class="hero-badge ${catColors[a.cat]}" style="font-size:9px;padding:2px 8px">${catLabels[a.cat]}</span> · ${a.views}</p>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openArticle(id){
+  const a=articles[id];
+  const view=document.getElementById('articleView');
+  const related=articles.filter(x=>x.id!==id).sort(()=>Math.random()-0.5).slice(0,3);
+  const paragrafs=a.body.split('\n\n').map(p=>`<p>${p}</p>`).join('');
+  view.innerHTML=`
+    <div class="progress-bar" id="artProgress"></div>
+    <button class="article-close" onclick="closeArticle()">✕</button>
+    <div class="article-hero" style="background:${a.bg}"><span>${a.emoji}</span></div>
+    <div class="article-content">
+      <span class="hero-badge ${catColors[a.cat]}" style="margin-bottom:16px">${catLabels[a.cat]}</span>
+      <h1>${a.title}</h1>
+      <div class="news-meta" style="margin-bottom:28px;gap:16px">
+        <span class="author"><span class="author-avatar" style="background:${a.authorColor}20;color:${a.authorColor};width:24px;height:24px">${a.author[0]}</span>${a.author}</span>
+        <span>🕐 ${a.time}</span><span>👁 ${a.views}</span><span>⏱ ${a.readTime} min de leitura</span>
+      </div>
+      ${paragrafs}
+      <div class="article-reactions">
+        <span style="font-size:13px;color:var(--muted);margin-right:8px;font-weight:600">REAGIR:</span>
+        <button class="reaction-big ${userReactions[id]==='epico'?'active':''}" onclick="react(${id},'epico',this)">🔥 Épico <span class="reaction-count">${reactions[id].epico}</span></button>
+        <button class="reaction-big ${userReactions[id]==='chocante'?'active':''}" onclick="react(${id},'chocante',this)">😱 Chocante <span class="reaction-count">${reactions[id].chocante}</span></button>
+        <button class="reaction-big ${userReactions[id]==='mind'?'active':''}" onclick="react(${id},'mind',this)">🤯 Mind-blowing <span class="reaction-count">${reactions[id].mind}</span></button>
+      </div>
+      <h2 class="related-title">VOCÊ TAMBÉM VAI AMAR</h2>
+      <div class="related-grid">
+        ${related.map(r=>`<div class="news-card" onclick="openArticle(${r.id})">
+          <div class="news-thumb" style="background:${r.bg};aspect-ratio:16/9"><span>${r.emoji}</span></div>
+          <div class="news-body"><span class="hero-badge ${catColors[r.cat]}" style="margin-bottom:6px;font-size:10px">${catLabels[r.cat]}</span><h3 style="font-size:13px">${r.title}</h3></div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  view.classList.add('open');
+  view.scrollTop=0;
+  document.body.style.overflow='hidden';
+  view.addEventListener('scroll',()=>{
+    const prog=document.getElementById('artProgress');
+    if(prog){const pct=(view.scrollTop/(view.scrollHeight-view.clientHeight))*100;prog.style.width=pct+'%';}
+  });
+}
+
+function closeArticle(){
+  document.getElementById('articleView').classList.remove('open');
+  document.getElementById('articleView').innerHTML='';
+  document.body.style.overflow='';
+}
+
+function react(id,type,btn){
+  if(userReactions[id]===type){
+    reactions[id][type]--;
+    delete userReactions[id];
+    btn.classList.remove('active');
+  } else {
+    if(userReactions[id]){reactions[id][userReactions[id]]--;}
+    reactions[id][type]++;
+    userReactions[id]=type;
+    const labels={epico:'🔥 Épico registrado!',chocante:'😱 Uau, chocante!',mind:'🤯 Mind-blowing!'};
+    showToast(labels[type]);
+  }
+  const countEl=btn.querySelector('.reaction-count');
+  if(countEl)countEl.textContent=reactions[id][type];
+  btn.classList.toggle('active',userReactions[id]===type);
+}
+
+function filterCat(cat,btn){
+  document.querySelectorAll('.cat-tab,.nav-link').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll(`.cat-tab[onclick*="'${cat}'"],.nav-link[onclick*="'${cat}'"]`).forEach(b=>b.classList.add('active'));
+  renderNewsGrid(cat);
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+function toggleTheme(){
+  document.body.classList.toggle('light');
+  document.getElementById('themeBtn').textContent=document.body.classList.contains('light')?'🌙':'☀️';
+}
+
+function subscribeNL(){
+  const email=document.getElementById('nlEmail').value;
+  if(!email||!email.includes('@')){showToast('⚠️ Email inválido!');return;}
+  showToast('✅ Inscrito com sucesso!');
+  document.getElementById('nlEmail').value='';
+}
+
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('mainNav');
+  nav.classList.toggle('scrolled',window.scrollY>10);
+  const pct=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+  document.getElementById('progressBar').style.width=pct+'%';
+});
+
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==='k'){
+    e.preventDefault();
+    document.getElementById('searchInput').focus();
+  }
+  if(e.key==='Escape'&&document.getElementById('articleView').classList.contains('open'))closeArticle();
+});
+
+function animateViewCounters(){
+  setInterval(()=>{
+    const cards=document.querySelectorAll('.viral-views');
+    cards.forEach(c=>{
+      const txt=c.textContent;
+      const match=txt.match(/[\d.]+K/);
+      if(match){
+        const val=parseFloat(match[0])*1000+Math.floor(Math.random()*10);
+        c.textContent='👁 '+formatNum(val)+' ↑';
+      }
+    });
+  },3000);
+}
+
+renderViralGrid();
+renderNewsGrid();
+renderTrending();
+animateViewCounters();
+</script>
+</body>
+</html>
